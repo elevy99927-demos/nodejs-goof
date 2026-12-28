@@ -1,26 +1,8 @@
-var typeorm = require("typeorm");
-var EntitySchema = typeorm.EntitySchema;
+const AppDataSource = require("./typeorm-datasource")
 
-const Users = require("./entity/Users")
+AppDataSource.initialize().then(() => {
 
-typeorm.createConnection({
-  name: "mysql",
-  type: "mysql",
-  host: "localhost",
-  port: 3306,
-  username: "root",
-  password: "root",
-  database: "acme",
-  synchronize: true,
-  "logging": true,
-  entities: [
-    new EntitySchema(Users)
-  ]
-}).then(() => {
-
-  const dbConnection = typeorm.getConnection('mysql')
-
-  const repo = dbConnection.getRepository("Users")
+  const repo = AppDataSource.getRepository("Users")
   return repo
 }).then((repo) => {
 
